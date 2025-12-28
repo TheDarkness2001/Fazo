@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAZO Supermarket Mahsulotlar - Sifatli Mahsulotlar, Adolatli Narxlar</title>
+    <meta name="description" content="FAZO Supermarket mahsulotlari - Meva, sabzavot, ichimliklar, go'sht, sut mahsulotlari va boshqalar.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <h1><i class="fas fa-shopping-cart"></i> FAZO Supermarket</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Bosh sahifa</a></li>
+                    <li><a href="about.html">Biz haqimizda</a></li>
+                    <li><a href="products.html" class="active">Mahsulotlar</a></li>
+                    <li><a href="reviews.html">Sharhlar</a></li>
+                    <li><a href="gallery.html">Galereya</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Products Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Barcha Mahsulotlarimiz</h2>
+                <p>Keng assortiment, sifatli mahsulotlar, qulay narxlar</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Mahsulotlar Kategoriyalari</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterProducts('fruits-vegetables')">
+                    <div class="category-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Mevalar & Sabzavotlar</h3>
+                    <p>Fresh o'z mahsulotlari</p>
+                </div>
+                
+                <div class="category-card" onclick="filterProducts('grocery')">
+                    <div class="category-icon">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <h3>Grocery</h3>
+                    <p>Har kunga kerakli narsalar</p>
+                </div>
+                
+                <div class="category-card" onclick="filterProducts('drinks')">
+                    <div class="category-icon">
+                        <i class="fas fa-glass-whiskey"></i>
+                    </div>
+                    <h3>Ichimliklar</h3>
+                    <p>Suv, sharbat, kola, energiya ichimliklari</p>
+                </div>
+                
+                <div class="category-card" onclick="filterProducts('household')">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Maishiy kerakli</h3>
+                    <p>Tozalash vositalari, sochiq, papka</p>
+                </div>
+                
+                <div class="category-card" onclick="filterProducts('snacks')">
+                    <div class="category-icon">
+                        <i class="fas fa-cookie"></i>
+                    </div>
+                    <h3>Snacklar & Shirinliklar</h3>
+                    <p>Shirinliklar, krakerlar, chips</p>
+                </div>
+                
+                <div class="category-card" onclick="filterProducts('dairy')">
+                    <div class="category-icon">
+                        <i class="fas fa-cheese"></i>
+                    </div>
+                    <h3>Sut Mahsulotlari</h3>
+                    <p>Sut, pishloq, qatiq, yogurt</p>
+                </div>
+                
+                <div class="category-card" onclick="filterProducts('meat')">
+                    <div class="category-icon">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <h3>Go'sht Mahsulotlari</h3>
+                    <p>Tovuq, mol go'shti, qo'zichoq go'shti</p>
+                </div>
+                
+                <div class="category-card" onclick="filterProducts('bakery')">
+                    <div class="category-icon">
+                        <i class="fas fa-bread-loaf"></i>
+                    </div>
+                    <h3>Non Mahsulotlari</h3>
+                    <p>Non, bulochka, tuxum, kovrizok</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Ommabop Mahsulotlar</h2>
+            <div class="products-filters">
+                <button class="filter-btn active" data-filter="all">Barchasi</button>
+                <button class="filter-btn" data-filter="fruits-vegetables">Mevalar & Sabzavotlar</button>
+                <button class="filter-btn" data-filter="drinks">Ichimliklar</button>
+                <button class="filter-btn" data-filter="snacks">Snacklar</button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <div class="product-item" data-category="fruits-vegetables">
+                    <div class="product-image">
+                        <img src="images/pexels-bozveysel-35130806.jpg" alt="Olma">
+                    </div>
+                    <div class="product-info">
+                        <h3>Olma (1 kg)</h3>
+                        <p class="product-desc">Fresh o'z olmalari</p>
+                        <div class="product-price">
+                            <span class="price">15,000 so'm</span>
+                        </div>
+                        <button class="add-to-cart">Savatchaga qo'shish</button>
+                    </div>
+                </div>
+                
+                <div class="product-item" data-category="fruits-vegetables">
+                    <div class="product-image">
+                        <img src="images/pexels-delal-34141640.jpg" alt="Banan">
+                    </div>
+                    <div class="product-info">
+                        <h3>Banan (1 kg)</h3>
+                        <p class="product-desc">Shirin va foydali bananlar</p>
+                        <div class="product-price">
+                            <span class="price">18,000 so'm</span>
+                        </div>
+                        <button class="add-to-cart">Savatchaga qo'shish</button>
+                    </div>
+                </div>
+                
+                <div class="product-item" data-category="drinks">
+                    <div class="product-image">
+                        <img src="images/pexels-dominic-muser-2157293283-34663573.jpg" alt="Suv">
+                    </div>
+                    <div class="product-info">
+                        <h3>Suv (1.5L)</h3>
+                        <p class="product-desc">Tasodifiy tozalangan suv</p>
+                        <div class="product-price">
+                            <span class="price">2,500 so'm</span>
+                        </div>
+                        <button class="add-to-cart">Savatchaga qo'shish</button>
+                    </div>
+                </div>
+                
+                <div class="product-item" data-category="drinks">
+                    <div class="product-image">
+                        <img src="images/pexels-enginakyurt-1435735.jpg" alt="Kola">
+                    </div>
+                    <div class="product-info">
+                        <h3>Kola (2L)</h3>
+                        <p class="product-desc">Mashhur gazlangan ichimlik</p>
+                        <div class="product-price">
+                            <span class="price">12,000 so'm</span>
+                        </div>
+                        <button class="add-to-cart">Savatchaga qo'shish</button>
+                    </div>
+                </div>
+                
+                <div class="product-item" data-category="snacks">
+                    <div class="product-image">
+                        <img src="images/pexels-goumbik-1410138.jpg" alt="Chips">
+                    </div>
+                    <div class="product-info">
+                        <h3>Chips (100g)</h3>
+                        <p class="product-desc">Xitoyga xavfsiz chips</p>
+                        <div class="product-price">
+                            <span class="price">8,000 so'm</span>
+                        </div>
+                        <button class="add-to-cart">Savatchaga qo'shish</button>
+                    </div>
+                </div>
+                
+                <div class="product-item" data-category="snacks">
+                    <div class="product-image">
+                        <img src="images/pexels-goumbik-1414126.jpg" alt="Shokolad">
+                    </div>
+                    <div class="product-info">
+                        <h3>Shokolad (100g)</h3>
+                        <p class="product-desc">Shirin va sho'rlangan shokolad</p>
+                        <div class="product-price">
+                            <span class="price">10,000 so'm</span>
+                        </div>
+                        <button class="add-to-cart">Savatchaga qo'shish</button>
+                    </div>
+                </div>
+                
+                <div class="product-item" data-category="dairy">
+                    <div class="product-image">
+                        <img src="images/pexels-hobiphotography-32838840.jpg" alt="Sut">
+                    </div>
+                    <div class="product-info">
+                        <h3>Sut (1L)</h3>
+                        <p class="product-desc">Fresh mol suti</p>
+                        <div class="product-price">
+                            <span class="price">7,000 so'm</span>
+                        </div>
+                        <button class="add-to-cart">Savatchaga qo'shish</button>
+                    </div>
+                </div>
+                
+                <div class="product-item" data-category="grocery">
+                    <div class="product-image">
+                        <img src="images/pexels-janetrangdoan-1132040.jpg" alt="Guruch">
+                    </div>
+                    <div class="product-info">
+                        <h3>Guruch (1kg)</h3>
+                        <p class="product-desc">Oq va sifatli guruch</p>
+                        <div class="product-price">
+                            <span class="price">14,000 so'm</span>
+                        </div>
+                        <button class="add-to-cart">Savatchaga qo'shish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FAZO Supermarket</h3>
+                    <p>Mingbulak, Namangan viloyati, O'zbekiston</p>
+                    <p>WJ2R+4X, Mingbulak, Namangan viloyati, O'zbekiston</p>
+                    <p>Ish vaqti: Har kuni 6:00 - 00:00</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Tez havolalar</h4>
+                    <ul>
+                        <li><a href="index.html">Bosh sahifa</a></li>
+                        <li><a href="about.html">Biz haqimizda</a></li>
+                        <li><a href="products.html">Mahsulotlar</a></li>
+                        <li><a href="gallery.html">Galereya</a></li>
+                        <li><a href="contact.html">Aloqa</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Aloqa</h4>
+                    <p><i class="fas fa-phone"></i> +998 (xx) xxx-xx-xx</p>
+                    <p><i class="fas fa-envelope"></i> info@fazosupermarket.uz</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FAZO Supermarket. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Product filtering functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const productItems = document.querySelectorAll('.product-item');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+                    
+                    const filter = btn.getAttribute('data-filter');
+                    
+                    productItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Add to cart functionality
+            const addToCartBtns = document.querySelectorAll('.add-to-cart');
+            addToCartBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const productCard = this.closest('.product-item');
+                    const productName = productCard.querySelector('h3').textContent;
+                    
+                    // Animation effect
+                    this.textContent = 'Qo\'shildi!';
+                    this.style.backgroundColor = '#27ae60';
+                    
+                    setTimeout(() => {
+                        this.textContent = 'Savatchaga qo\'shish';
+                        this.style.backgroundColor = '';
+                    }, 2000);
+                    
+                    console.log(`${productName} savatchaga qo'shildi`);
+                });
+            });
+        });
+        
+        // Function for category cards
+        function filterProducts(category) {
+            // Scroll to products section
+            document.querySelector('.featured-products').scrollIntoView({
+                behavior: 'smooth'
+            });
+            
+            // Activate the corresponding filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Filter products
+            document.querySelectorAll('.product-item').forEach(item => {
+                if (item.getAttribute('data-category') === category || category === 'all') {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
